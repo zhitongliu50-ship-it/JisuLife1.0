@@ -1,110 +1,117 @@
 
 import React from 'react';
-import { PageId } from '../types';
+import { PageId } from './types';
 
 interface Props {
   onNavigate: (page: PageId) => void;
 }
 
 const ShootingPage: React.FC<Props> = ({ onNavigate }) => {
-  const suggestions = [
+  const categories = [
     {
-      title: 'Macro Details',
-      desc: 'Capture the premium texture of the materials and the precision of the air outlets.',
-      icon: 'fa-magnifying-glass'
+      title: "Visual Styles",
+      icon: "fa-wand-magic-sparkles",
+      items: ["Tech-Aesthetic: High-end, clean, and futuristic.", "Lifestyle: Natural, warm, and authentic daily life.", "High Fashion: Minimalist backgrounds, professional lighting."]
     },
     {
-      title: 'Lifestyle Scenarios',
-      desc: 'Commuting, office desk, outdoor hiking, or music festivals are perfect backdrops.',
-      icon: 'fa-sun'
+      title: "Shooting Angles",
+      icon: "fa-camera",
+      items: ["Macro Shots: Focusing on the fine mesh and metal textures.", "Eye-Level: For direct engagement during usage.", "Flat Lay: Organized tech-setups or travel bag essentials."]
     },
     {
-      title: 'Aesthetic Styling',
-      desc: 'Keep the palette clean, modern, and high-fashion. Minimalist backgrounds work best.',
-      icon: 'fa-palette'
-    },
-    {
-      title: 'Highlight Specs',
-      desc: 'Demonstrate the 100-speed scroll wheel or the digital display during usage.',
-      icon: 'fa-bolt'
+      title: "Perfect Scenes",
+      icon: "fa-location-dot",
+      items: ["Urban Commute: Subways, busy streets, crosswalks.", "Summer Vacay: Beaches, poolside, hiking trails.", "Home/Office: Minimalist desks, cozy reading corners."]
     }
   ];
 
   return (
-    <div className="p-8 md:p-16 bg-white min-h-screen">
-      <div className="mb-12">
-        <h2 className="text-blue-600 font-bold uppercase tracking-widest text-sm mb-2">Section 02</h2>
-        <h1 className="text-4xl font-extrabold text-slate-900 mb-4">Shooting Content</h1>
-        <p className="text-slate-500 max-w-xl">
-          Visuals should reflect the "Tech-Aesthetic" DNA of JisuLife. High-quality, bright, and authentic.
-        </p>
+    <div className="p-8 md:p-16 bg-white min-h-screen relative font-sans">
+      {/* Return Navigation */}
+      <div className="mb-8 flex justify-start">
+        <button 
+          onClick={() => onNavigate(PageId.TOC)} 
+          className="group flex items-center gap-2 text-slate-400 hover:text-blue-600 transition-colors"
+        >
+          <div className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-[10px] group-hover:bg-blue-600 group-hover:text-white transition-all">
+            <i className="fas fa-arrow-left"></i>
+          </div>
+          <span className="text-[9px] font-black uppercase tracking-widest">Return</span>
+        </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-        {suggestions.map((s, idx) => (
-          <div key={idx} className="bg-slate-50 p-8 rounded-3xl border border-slate-100 hover:bg-white hover:shadow-xl transition-all border-l-4 border-l-blue-600">
-            <div className="text-blue-600 mb-4">
-              <i className={`fas ${s.icon} text-xl`}></i>
+      {/* Header */}
+      <div className="mb-16">
+        <h2 className="text-blue-600 font-bold uppercase tracking-widest text-xs mb-2">Section 02</h2>
+        <h1 className="text-4xl font-black text-slate-900">Shooting Advice</h1>
+      </div>
+
+      {/* Content Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+        {categories.map((cat, i) => (
+          <div key={i} className="space-y-6">
+            <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-xl">
+              <i className={`fas ${cat.icon}`}></i>
             </div>
-            <h3 className="text-xl font-bold mb-2 text-slate-800">{s.title}</h3>
-            <p className="text-slate-500 text-sm leading-relaxed">{s.desc}</p>
+            <h3 className="text-xl font-black text-slate-800 uppercase tracking-tight">{cat.title}</h3>
+            <ul className="space-y-4">
+              {cat.items.map((item, j) => (
+                <li key={j} className="text-slate-500 text-sm flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 shrink-0"></div>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
 
-      <div className="space-y-8">
-        <h3 className="text-2xl font-black text-slate-800 flex items-center space-x-3">
-          <i className="fas fa-exclamation-triangle text-amber-500"></i>
-          <span>Golden Rules</span>
-        </h3>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-green-50 p-6 rounded-2xl border border-green-100">
-            <h4 className="font-bold text-green-700 mb-2">DOs</h4>
-            <ul className="text-sm text-green-800 space-y-2">
-              <li className="flex items-start space-x-2">
-                <i className="fas fa-plus-circle mt-1"></i>
-                <span>Highlight portability and noiseless operation.</span>
-              </li>
-              <li className="flex items-start space-x-2">
-                <i className="fas fa-plus-circle mt-1"></i>
-                <span>Focus on "Professional Cooling Technology".</span>
-              </li>
-              <li className="flex items-start space-x-2">
-                <i className="fas fa-plus-circle mt-1"></i>
-                <span>Use soft natural lighting where possible.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="bg-red-50 p-6 rounded-2xl border border-red-100">
-            <h4 className="font-bold text-red-700 mb-2">DONTs</h4>
-            <ul className="text-sm text-red-800 space-y-2">
-              <li className="flex items-start space-x-2">
-                <i className="fas fa-minus-circle mt-1"></i>
-                <span>DO NOT compare JisuLife with other brands directly.</span>
-              </li>
-              <li className="flex items-start space-x-2">
-                <i className="fas fa-minus-circle mt-1"></i>
-                <span>Avoid messy or chaotic shooting environments.</span>
-              </li>
-              <li className="flex items-start space-x-2">
-                <i className="fas fa-minus-circle mt-1"></i>
-                <span>No aggressive sales-heavy slogans.</span>
-              </li>
-            </ul>
-          </div>
+      {/* Key Focus & Restrictions */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+        <div className="bg-blue-600 p-10 rounded-[2.5rem] text-white">
+          <h3 className="text-2xl font-black mb-6 uppercase">Focus on Highlights</h3>
+          <ul className="space-y-4 text-blue-100 font-medium">
+            <li className="flex items-center gap-3">
+              <i className="fas fa-check-circle"></i>
+              Showcase the 100-speed scroll wheel
+            </li>
+            <li className="flex items-center gap-3">
+              <i className="fas fa-check-circle"></i>
+              Demonstrate the instant cooling power
+            </li>
+            <li className="flex items-center gap-3">
+              <i className="fas fa-check-circle"></i>
+              Highlight the premium metal feel
+            </li>
+          </ul>
+        </div>
+        <div className="bg-red-50 p-10 rounded-[2.5rem] border border-red-100">
+          <h3 className="text-2xl font-black text-red-700 mb-6 uppercase">The One Restriction</h3>
+          <p className="text-red-900/70 font-bold italic leading-relaxed">
+            "We believe in our own excellence. Please avoid any direct comparisons with other brands. Focus purely on the JisuLife user experience and technical superiority."
+          </p>
         </div>
       </div>
 
-      <div className="mt-16 bg-blue-600 p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between text-white">
-        <div className="mb-4 md:mb-0">
-          <h4 className="text-xl font-bold">Reference Material</h4>
-          <p className="text-blue-100 text-sm">Download inspiration boards and official b-roll.</p>
-        </div>
-        <button className="bg-white text-blue-600 px-6 py-3 rounded-full font-bold flex items-center space-x-2 hover:bg-blue-50 transition-colors">
-          <i className="fas fa-link"></i>
-          <span>Asset Link</span>
+      {/* References */}
+      <div className="border-2 border-dashed border-slate-200 rounded-[2.5rem] p-12 text-center">
+        <h3 className="text-xl font-bold text-slate-800 mb-2">Need Inspiration?</h3>
+        <p className="text-slate-500 mb-8">Click the link below to access our library of reference videos and mood boards.</p>
+        <a 
+          href="#" 
+          className="inline-flex items-center gap-3 bg-slate-900 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest text-sm hover:bg-blue-600 transition-colors shadow-xl"
+        >
+          <i className="fas fa-external-link-alt"></i>
+          Reference Materials
+        </a>
+      </div>
+
+      <div className="mt-20 pt-10 border-t border-slate-100 text-center">
+        <button 
+          onClick={() => onNavigate(PageId.TOC)} 
+          className="text-slate-400 hover:text-blue-600 font-bold transition-colors uppercase tracking-widest text-xs"
+        >
+          Go back to directory
         </button>
       </div>
     </div>

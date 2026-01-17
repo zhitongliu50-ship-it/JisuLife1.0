@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { PageId } from '../types';
+import { PageId } from './types';
 
 interface Props {
   onNavigate: (page: PageId) => void;
@@ -8,48 +8,61 @@ interface Props {
 
 const CoverPage: React.FC<Props> = ({ onNavigate }) => {
   return (
-    <div className="h-screen flex flex-col justify-center items-center text-center p-8 blue-gradient relative overflow-hidden">
-      {/* Premium Background Elements */}
-      <div className="absolute top-0 left-0 w-full h-full opacity-10">
-        <div className="absolute top-20 left-20 w-72 h-72 border-2 border-white rounded-full animate-ping" style={{ animationDuration: '4s' }}></div>
-        <div className="absolute bottom-40 right-10 w-48 h-48 border border-white rounded-full animate-pulse"></div>
+    <div className="h-screen flex flex-col justify-between items-center text-center p-6 blue-gradient relative overflow-hidden font-sans">
+      
+      {/* 🌊 Refined Brand-Centric Ripple Effect (Emanating from Logo) */}
+      <div className="absolute top-[18%] left-1/2 -translate-x-1/2 w-full flex justify-center pointer-events-none z-0">
+        {/* All ripples now use 'border' (the thinnest 1px line) with varied opacities for depth */}
+        <div className="absolute w-[100px] h-[100px] border border-white/40 rounded-full animate-[ripple_7s_infinite_0s] opacity-0"></div>
+        <div className="absolute w-[100px] h-[100px] border border-white/30 rounded-full animate-[ripple_7s_infinite_1.75s] opacity-0"></div>
+        <div className="absolute w-[100px] h-[100px] border border-white/20 rounded-full animate-[ripple_7s_infinite_3.5s] opacity-0"></div>
+        <div className="absolute w-[100px] h-[100px] border border-white/10 rounded-full animate-[ripple_7s_infinite_5.25s] opacity-0"></div>
       </div>
 
-      <div className="z-10 w-full max-w-3xl px-4">
-        <div className="mb-12 inline-block">
-          <div className="bg-white/10 backdrop-blur-xl px-8 py-3 rounded-2xl border border-white/20 shadow-xl">
-             <span className="text-4xl font-black tracking-tighter text-white">JisuLife</span>
-          </div>
+      <style>{`
+        @keyframes ripple {
+          0% { transform: scale(0.6); opacity: 0; }
+          15% { opacity: 0.5; }
+          100% { transform: scale(9); opacity: 0; }
+        }
+      `}</style>
+
+      {/* Top Section: Brand Identity (Clean, no frame) */}
+      <div className="mt-24 z-10 animate-in fade-in slide-in-from-top-4 duration-1000">
+        <span className="text-5xl md:text-6xl font-black tracking-tighter text-white italic drop-shadow-lg">
+          JisuLife
+        </span>
+      </div>
+
+      {/* Center Section: Core Typography */}
+      <div className="z-10 w-full max-w-[340px] space-y-12 animate-in fade-in zoom-in duration-1000 delay-300">
+        <div className="space-y-4">
+          <h1 className="text-5xl md:text-7xl font-black text-white leading-[0.85] tracking-tighter uppercase drop-shadow-[0_8px_15px_rgba(0,0,0,0.2)]">
+            CREATOR<br/>
+            <span>HANDBOOK</span>
+          </h1>
+          <div className="w-12 h-1 bg-white mx-auto rounded-full shadow-lg opacity-80"></div>
         </div>
 
-        <h1 className="text-6xl md:text-8xl font-black text-white mb-8 leading-[0.9] tracking-tighter">
-          CREATOR<br/>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-100 to-white opacity-90">HANDBOOK</span>
-        </h1>
+        <button
+          onClick={() => onNavigate(PageId.TOC)}
+          className="group bg-white text-blue-600 w-full py-5 rounded-2xl font-black text-xl shadow-[0_20px_40px_rgba(0,0,0,0.25)] hover:scale-[1.03] active:scale-95 transition-all flex items-center justify-center gap-4"
+        >
+          <span>ENTER</span>
+          <i className="fas fa-chevron-right text-sm transition-transform group-hover:translate-x-1"></i>
+        </button>
+      </div>
 
-        <div className="w-24 h-1.5 bg-white mx-auto mb-8 rounded-full"></div>
-
-        <p className="text-xl md:text-2xl text-blue-50 font-medium mb-12 max-w-xl mx-auto leading-relaxed">
-          The ultimate guide to creating premium, high-impact content for the world's leading cooling technology brand.
+      {/* Bottom Section: Market Positioning */}
+      <div className="mb-14 z-10 animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-500">
+        <p className="text-[11px] md:text-sm font-black text-white/90 uppercase tracking-[0.4em] italic drop-shadow-md">
+          World’s Leading Mini Fan Brand
         </p>
-
-        <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-          <button
-            onClick={() => onNavigate(PageId.TOC)}
-            className="w-full md:w-auto bg-white text-blue-600 px-12 py-5 rounded-2xl font-black text-xl shadow-2xl hover:bg-blue-50 hover:scale-105 active:scale-95 transition-all flex items-center justify-center space-x-3"
-          >
-            <span>ENTER PORTAL</span>
-            <i className="fas fa-arrow-right text-sm"></i>
-          </button>
-          <div className="text-white/50 text-xs font-bold tracking-widest uppercase md:ml-4">
-            Version 2.4 | Global Campaign
-          </div>
-        </div>
       </div>
 
-      <div className="absolute bottom-10 left-0 right-0 text-white/40 text-[10px] tracking-[0.2em] uppercase font-bold">
-        Established in 2016 • Designed for Modern Lifestyle
-      </div>
+      {/* Background Ambience */}
+      <div className="absolute bottom-[-10%] left-1/2 -translate-x-1/2 w-[140%] h-1/2 bg-blue-400/20 blur-[150px] rounded-full"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle,rgba(255,255,255,0.03)_1.5px,transparent_1.5px)] bg-[size:50px_50px] opacity-10"></div>
     </div>
   );
 };
